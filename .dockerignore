@@ -14,7 +14,7 @@
 .dvcignore
 data/raw
 **/*.csv
-mlflow.db*
+mlflow*.db*
 mlruns
 mlartifacts
 predictions

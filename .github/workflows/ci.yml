@@ -1,0 +1,30 @@
+on: push
+name: MP225 checks
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Build and check the prediction container
+        if: ${{ hashFiles('models/model.joblib') != '' }}
+        run: |
+          docker build -t mp225-api:1.0 .
+          docker run -d --name mp225-smoke -p 127.0.0.1:8000:8000 mp225-api:1.0
+          trap 'docker logs mp225-smoke; docker rm -f mp225-smoke' EXIT
+          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 \
+            http://127.0.0.1:8000/health |
+            python -c 'import json,sys; assert json.load(sys.stdin)["status"] == "ok"'
+          curl --fail --silent --show-error -H 'Content-Type: application/json' \
+            -d '{"rooms":3,"members":4,"ac_hours_per_day":4.5,"avg_temp_c":28.5,"house_area_sqft":900,"solar_kw":2,"connection":"domestic","feeder":"Feeder-1"}' \
+            http://127.0.0.1:8000/predict |
+            python -c 'import json,math,sys; assert math.isfinite(json.load(sys.stdin)["prediction"])'
