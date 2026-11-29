@@ -47,4 +47,23 @@ docker run --rm -p 8000:8000 mp225-api:1.0
 
 Open `http://localhost:8000/docs` to try `POST /predict`. A response contains `prediction` in kWh. `GET /health` reports status. The API rejects AC hours below zero, solar capacity above 8.5 kW, and extra fields. A prediction produces one JSON log line on stdout. The manifests in `k8s/` define three replicas and a service on port 80.
 
+## Run the Streamlit frontend
+
+From the repository root, install the dependencies and start the API:
+
+```sh
+python -m pip install -r requirements.txt -r requirements-ui.txt
+python -m uvicorn app.main:app --port 8000
+```
+
+In a second terminal with the same environment, run:
+
+```sh
+python -m streamlit run streamlit_app.py
+```
+
+Open `http://localhost:8501`. Edit the household details and select **Estimate electricity use**. The page calls the FastAPI service and displays its estimate in kWh. If the API is running at a different address, set `MP225_API_URL` to its base URL before starting Streamlit.
+
+For example, if you start Uvicorn on port 8766, run `$env:MP225_API_URL = 'http://127.0.0.1:8766'` in your Streamlit terminal on PowerShell.
+
 The DVC and API handoff commits keep their original authors. Codex assisted with implementation and verification of the integration work.
