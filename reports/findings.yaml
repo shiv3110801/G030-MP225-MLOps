@@ -1,0 +1,53 @@
+group_id: G030
+problem_id: MP225
+data_issues:
+  leaking_column:
+    present: true
+    column: billed_units_after_reading
+  unit_mixup:
+    present: false
+    column: null
+    group_value: null
+    factor: null
+  sentinel_value:
+    present: true
+    column: ac_hours_per_day
+    value: 9999
+    count: 36
+  duplicate_rows:
+    present: false
+    count: null
+  stuck_sensor:
+    present: true
+    column: rooms
+    start_date: '2026-04-05'
+    end_date: '2026-04-27'
+  target_typos:
+    present: false
+    count: null
+  spelling_variants:
+    present: false
+    column: null
+    true_levels: null
+tracking:
+  experiment_name: null
+  best_run_id: null
+  registered_model_name: null
+  champion_version: null
+monitoring:
+  psi:
+    rooms: null
+    members: null
+    ac_hours_per_day: null
+    avg_temp_c: null
+    house_area_sqft: null
+    solar_kw: null
+  most_drifted_feature: null
+  mae_by_group:
+    Feeder-1: null
+    Feeder-2: null
+    Feeder-3: null
+  worst_served_group: null
+  mae_v1_on_check: null
+  mae_v2_on_check: null
+  decision: null

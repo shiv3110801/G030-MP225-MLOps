@@ -7,7 +7,7 @@ target: units_kwh
 id_column: record_id
 date_column: date
 
-# Only measurements and household attributes available before the meter read.
+# These fields are available when the mid-month prediction is made.
 features:
   - rooms
   - members
@@ -18,7 +18,24 @@ features:
   - connection
   - feeder
 
-# These columns must never enter the model feature matrix.
-forbidden_features:
-  - billed_units_after_reading
-  - record_id
+categorical_features: [connection, feeder]
+forbidden_features: [billed_units_after_reading, record_id, date]
+
+tracking:
+  experiment_name: MP225 Household Electricity
+  registered_model_name: mp225-electricity
+  database: mlflow.db
+
+model:
+  validation_fraction: 0.20
+  ridge_alphas: [0.1, 1.0, 10.0]
+
+monitoring:
+  psi_bins: 10
+  later_train_fraction: 0.70
+  min_mae_improvement: 0.08
+
+outputs:
+  findings: reports/findings.yaml
+  champion: models/model.joblib
+  predictions: predictions/holdout_predictions.csv

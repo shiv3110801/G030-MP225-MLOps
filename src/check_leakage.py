@@ -88,7 +88,7 @@ def check(config: dict[str, Any]) -> dict[str, Any]:
             low, high = date_bounds(rows, date_column)
             bounds[name] = {"start": low, "end": high}
     if all(name in bounds for name in ("train", "later", "holdout")):
-        if not (bounds["train"]["end"] < bounds["later"]["start"] < bounds["holdout"]["start"]):
+        if not (bounds["train"]["end"] < bounds["later"]["start"] and bounds["later"]["end"] < bounds["holdout"]["start"]):
             errors.append("date windows are not strictly ordered train < later < holdout")
         else:
             notes.append("chronological split ordering is valid")
@@ -123,7 +123,7 @@ def check(config: dict[str, Any]) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "params.yaml")
-    parser.add_argument("--output", type=Path, default=ROOT / "findings.yaml")
+    parser.add_argument("--output", type=Path, default=ROOT / "reports" / "leakage_check.yaml")
     args = parser.parse_args()
 
     try:
@@ -137,7 +137,7 @@ def main() -> int:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", encoding="utf-8") as stream:
         yaml.safe_dump(result, stream, sort_keys=False, allow_unicode=True)
-    print(f"Leakage check: {result['status']} ({args.output})")
+    print(f"Leakage check: {result['status']}")
     for item in result["notes"]:
         print(f"- {item}")
     for item in result["errors"]:
