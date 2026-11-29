@@ -21,7 +21,7 @@ jobs:
           docker build -t mp225-api:1.0 .
           docker run -d --name mp225-smoke -p 127.0.0.1:8000:8000 mp225-api:1.0
           trap 'docker logs mp225-smoke; docker rm -f mp225-smoke' EXIT
-          curl --fail --silent --show-error --retry 15 --retry-connrefused --retry-delay 1 \
+          curl --fail --silent --show-error --retry-all-errors --retry 20 --retry-delay 1 --max-time 3 \
             http://127.0.0.1:8000/health |
             python -c 'import json,sys; assert json.load(sys.stdin)["status"] == "ok"'
           curl --fail --silent --show-error -H 'Content-Type: application/json' \
