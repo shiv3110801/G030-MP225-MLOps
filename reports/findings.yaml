@@ -30,24 +30,24 @@ data_issues:
     column: null
     true_levels: null
 tracking:
-  experiment_name: null
-  best_run_id: null
-  registered_model_name: null
-  champion_version: null
+  experiment_name: MP225 Household Electricity
+  best_run_id: e84e870234994079a30ad706b690c9e5
+  registered_model_name: mp225-electricity
+  champion_version: 2
 monitoring:
   psi:
-    rooms: null
-    members: null
-    ac_hours_per_day: null
-    avg_temp_c: null
-    house_area_sqft: null
-    solar_kw: null
-  most_drifted_feature: null
+    rooms: 0.00237024749491107
+    members: 0.015285080714201116
+    ac_hours_per_day: 0.0486183271923406
+    avg_temp_c: 0.02692837731179329
+    house_area_sqft: 0.02802115027960873
+    solar_kw: 5.220872267190091
+  most_drifted_feature: solar_kw
   mae_by_group:
-    Feeder-1: null
-    Feeder-2: null
-    Feeder-3: null
-  worst_served_group: null
-  mae_v1_on_check: null
-  mae_v2_on_check: null
-  decision: null
+    Feeder-1: 40.121620610016784
+    Feeder-2: 93.8015122856148
+    Feeder-3: 47.86361899824173
+  worst_served_group: Feeder-2
+  mae_v1_on_check: 66.02658591490358
+  mae_v2_on_check: 60.599253309683284
+  decision: promote
